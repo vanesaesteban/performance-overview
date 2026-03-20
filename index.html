@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanesa Esteban — Performance Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0d0f18;--card:#131620;--card2:#191d2e;--border:#1f2436;
+  --text:#eceef6;--dim:#4a5070;--dim2:#7c82a0;
+  --g2:#34d399;--g3:#22d3ee;
+  --grad:linear-gradient(135deg,#a3e635,#34d399,#22d3ee);
+  --amber:#f59e0b;--blue:#818cf8;--red:#fb7185;--radius:12px
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;min-height:100vh}
+.page{max-width:1080px;margin:0 auto;padding:24px 14px 80px}
+@media(min-width:640px){.page{padding:40px 24px 100px}}
+.gt{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* HEADER */
+.exec{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 18px;margin-bottom:18px;position:relative;overflow:hidden}
+@media(min-width:640px){.exec{padding:30px 36px;margin-bottom:24px}}
+.exec::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+.exec-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.exec-name{font-size:20px;font-weight:700;letter-spacing:-.5px}
+@media(min-width:640px){.exec-name{font-size:26px}}
+.exec-sub{font-size:11px;color:var(--dim2);margin-top:3px}
+.exec-tag{background:linear-gradient(135deg,rgba(163,230,53,.12),rgba(34,211,238,.12));border:1px solid rgba(52,211,153,.25);color:var(--g2);padding:4px 10px;border-radius:7px;font-size:10px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;font-family:'DM Mono',monospace;white-space:nowrap;align-self:flex-start;margin-top:2px}
+.exec-div{height:1px;background:var(--border);margin:12px 0}
+.exec-desc{font-size:11px;color:var(--dim2);line-height:1.65}
+.pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.pill{display:flex;align-items:center;gap:4px;background:var(--card2);border:1px solid var(--border);padding:3px 8px;border-radius:20px;font-size:10px;color:var(--dim2)}
+.pill-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+
+/* TOP NAV */
+.nav{display:flex;gap:5px;margin-bottom:20px;flex-wrap:wrap}
+.nav-btn{background:var(--card);border:1px solid var(--border);color:var(--dim2);padding:8px 16px;border-radius:9px;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+@media(min-width:640px){.nav-btn{padding:9px 20px;font-size:13px}}
+.nav-btn:hover{color:var(--text);border-color:rgba(52,211,153,.3)}
+.nav-btn.active{background:linear-gradient(135deg,rgba(163,230,53,.15),rgba(52,211,153,.15));border-color:rgba(52,211,153,.4);color:var(--g2);font-weight:600}
+.nav-lbl{font-family:'DM Mono',monospace;font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.1em;align-self:center;margin-right:2px}
+
+.view{display:none}.view.active{display:block}
+
+/* ─── MONTHLY DETAIL LAYOUT ─────────────────── */
+/* Left sidebar: year + month pickers */
+.md-layout{display:flex;flex-direction:column;gap:14px}
+@media(min-width:800px){.md-layout{flex-direction:row;gap:0;align-items:flex-start}}
+
+.md-sidebar{flex-shrink:0;width:100%}
+@media(min-width:800px){.md-sidebar{width:160px;margin-right:20px;position:sticky;top:20px}}
+
+.year-pills{display:flex;gap:6px;margin-bottom:8px}
+@media(min-width:800px){.year-pills{flex-direction:column;gap:5px}}
+.year-pill{background:var(--card2);border:1px solid var(--border);color:var(--dim2);padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;font-family:'DM Mono',monospace;transition:all .15s;text-align:center;width:100%;display:block}
+.year-pill:hover{color:var(--text);border-color:rgba(52,211,153,.3)}
+.year-pill.active{background:linear-gradient(135deg,rgba(163,230,53,.15),rgba(52,211,153,.15));border-color:rgba(52,211,153,.4);color:var(--g2)}
+.year-group{margin-bottom:4px}
+.year-group .month-list{margin-top:4px}
+
+.month-list{display:flex;gap:4px;flex-wrap:wrap}
+@media(min-width:800px){.month-list{flex-direction:column;gap:3px;flex-wrap:nowrap}}
+.month-pill{background:var(--card);border:1px solid var(--border);color:var(--dim2);padding:6px 10px;border-radius:7px;font-size:11px;font-weight:500;cursor:pointer;font-family:'DM Mono',monospace;transition:all .15s;text-align:left;width:auto}
+@media(min-width:800px){.month-pill{width:100%}}
+.month-pill:hover{color:var(--text);border-color:rgba(52,211,153,.25)}
+.month-pill.active{background:linear-gradient(135deg,rgba(163,230,53,.12),rgba(34,211,238,.1));border-color:rgba(52,211,153,.35);color:var(--g2)}
+.month-pill.locked{opacity:.45}.month-pill.locked::after{content:' 🔒';font-size:8px}
+
+.md-content{flex:1;min-width:0}
+
+.ypanel{display:none}.ypanel.active{display:block}
+.mpanel{display:none}.mpanel.active{display:block}
+
+/* ─── MONTH SECTIONS (vertical) ─────────────── */
+.month-section{margin-bottom:20px}
+.ms-label{font-family:'DM Mono',monospace;font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.ms-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* KPI ROW */
+.kpi-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
+@media(min-width:500px){.kpi-row{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 11px}
+.kpi-lbl{font-family:'DM Mono',monospace;font-size:8px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.kpi-v{font-size:20px;font-weight:700;line-height:1;letter-spacing:-.5px}
+@media(min-width:640px){.kpi-v{font-size:22px}}
+.kpi-v.gt{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.kpi-v.bl{color:var(--blue)}.kpi-v.am{color:var(--amber)}
+.kpi-s{font-size:10px;color:var(--dim2);margin-top:4px;line-height:1.3}
+.kpi-d{font-family:'DM Mono',monospace;font-size:9px;margin-top:3px}
+.kpi-d.pos{color:var(--g2)}.kpi-d.neu{color:var(--dim)}
+
+/* CARD */
+.gc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:7px}
+.gh{padding:10px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.gt2{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim)}
+
+/* TABLE */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{padding:7px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:8px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;font-weight:500;border-bottom:1px solid var(--border)}
+.data-table th:first-child{text-align:left}
+.data-table td{padding:9px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:12px;border-bottom:1px solid var(--border);color:var(--dim2)}
+.data-table td:first-child{text-align:left;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text)}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(255,255,255,.01)}
+
+/* NOTE BOX */
+.note-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:7px;position:relative;overflow:hidden}
+.note-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad)}
+.note-lbl{font-family:'DM Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.14em;color:var(--g3);margin-bottom:7px}
+.note-body{font-size:12px;color:var(--dim2);line-height:1.75}
+@media(min-width:640px){.note-body{font-size:13px}}
+.note-body strong{color:var(--text)}
+
+/* TAGS */
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.tag{border:1px solid rgba(52,211,153,.2);padding:3px 9px;border-radius:20px;font-size:10px;font-family:'DM Mono',monospace;background:linear-gradient(135deg,rgba(163,230,53,.07),rgba(34,211,238,.07));color:var(--g2)}
+
+/* BEFORE VS NOW — two-col comparison */
+.bvn-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+@media(min-width:640px){.bvn-grid{grid-template-columns:repeat(4,1fr)}}
+.bvn-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 12px}
+.bvn-label{font-family:'DM Mono',monospace;font-size:8px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.bvn-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px}
+.bvn-then{font-size:13px;color:var(--dim2);font-family:'DM Mono',monospace}
+.bvn-now{font-size:18px;font-weight:700;font-family:'DM Mono',monospace;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.bvn-delta{font-size:10px;font-family:'DM Mono',monospace;padding:2px 7px;border-radius:20px;display:inline-block;margin-top:4px}
+.bvn-delta.pos{color:var(--g2);background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2)}
+.bvn-delta.neg{color:var(--amber);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2)}
+
+/* WORK MIX BARS */
+.mix-bar-row{display:flex;flex-direction:column;gap:8px;padding:4px 0}
+.mix-row{display:flex;align-items:center;gap:10px}
+.mix-label{font-size:11px;color:var(--dim2);width:90px;flex-shrink:0}
+.mix-track{flex:1;height:8px;background:var(--card2);border-radius:4px;overflow:hidden}
+.mix-fill{height:100%;border-radius:4px}
+.mix-pct{font-family:'DM Mono',monospace;font-size:11px;color:var(--dim2);width:34px;text-align:right;flex-shrink:0}
+.mix-tasks{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);width:44px;text-align:right;flex-shrink:0}
+
+/* EFF SPARKLINE */
+.eff-track{display:flex;align-items:flex-end;gap:3px;height:60px;margin-bottom:6px}
+.eff-bar{flex:1;border-radius:3px 3px 0 0;transition:opacity .2s}
+.eff-meta{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:9px;color:var(--dim2)}
+
+/* OV TILES */
+.ov-tiles{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:14px}
+@media(min-width:640px){.ov-tiles{grid-template-columns:repeat(4,1fr)}}
+.ov-tile{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 12px}
+.ov-lbl{font-family:'DM Mono',monospace;font-size:8px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.ov-val{font-size:22px;font-weight:700;letter-spacing:-.5px;line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+@media(min-width:640px){.ov-val{font-size:26px}}
+.ov-sub{font-size:10px;color:var(--dim2);margin-top:5px;line-height:1.4}
+
+.svg-chart{width:100%;display:block}
+.cp{padding:14px}
+@media(min-width:640px){.cp{padding:18px 20px}}
+.sh{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;margin-top:20px}
+.sh:first-child{margin-top:0}
+.sh-t{font-family:'DM Mono',monospace;font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:.14em;white-space:nowrap}
+.sh-l{flex:1;height:1px;background:var(--border)}
+.cleg{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--dim2)}
+.leg-g{width:11px;height:5px;border-radius:3px;background:var(--grad)}
+.leg-b{width:11px;height:5px;border-radius:3px;background:var(--blue);opacity:.7}
+.leg-dash{width:11px;height:2px;background:var(--amber);border-radius:1px;opacity:.7}
+
+/* BUSINESS IMPACT */
+.subtabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.subtab{background:var(--card2);border:1px solid var(--border);color:var(--dim2);padding:7px 12px;border-radius:8px;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.subtab:hover{color:var(--text);border-color:rgba(52,211,153,.3)}
+.subtab.active{background:linear-gradient(135deg,rgba(163,230,53,.12),rgba(34,211,238,.12));border-color:rgba(52,211,153,.4);color:var(--g2);font-weight:600}
+.subpanel{display:none}.subpanel.active{display:block}
+
+.bi-grid{display:grid;grid-template-columns:1fr;gap:7px}
+@media(min-width:480px){.bi-grid{grid-template-columns:1fr 1fr}}
+.bi-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.bi-card-val{font-size:20px;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:3px}
+.bi-card-label{font-family:'DM Mono',monospace;font-size:8px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.bi-card-desc{font-size:11px;color:var(--dim2);line-height:1.55}
+
+.achieve-list{display:flex;flex-direction:column;gap:5px}
+.achieve-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px 13px;display:flex;gap:10px}
+.achieve-badge{background:linear-gradient(135deg,rgba(163,230,53,.15),rgba(34,211,238,.15));border:1px solid rgba(52,211,153,.2);font-size:14px;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.achieve-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px}
+.achieve-detail{font-size:11px;color:var(--dim2);line-height:1.45}
+
+.complexity-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 13px;display:flex;gap:10px;margin-bottom:5px}
+.complexity-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.complexity-text{font-size:12px;color:var(--dim2);line-height:1.55}
+.complexity-text strong{color:var(--text)}
+
+.growth-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:7px}
+@media(min-width:640px){.growth-row{grid-template-columns:repeat(4,1fr)}}
+.growth-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px;text-align:center}
+.growth-from{font-size:11px;color:var(--dim2);font-family:'DM Mono',monospace;margin-bottom:3px}
+.growth-arrow{font-size:14px;color:var(--g2);margin-bottom:3px}
+.growth-to{font-size:18px;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:3px}
+.growth-label{font-family:'DM Mono',monospace;font-size:8px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+
+.skills-grid{display:grid;grid-template-columns:1fr;gap:7px}
+@media(min-width:480px){.skills-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:720px){.skills-grid{grid-template-columns:1fr 1fr 1fr}}
+.skill-group{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px}
+.skill-group-title{font-family:'DM Mono',monospace;font-size:8px;color:var(--g3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.skill-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim2);margin-bottom:5px}
+.skill-dot{width:4px;height:4px;border-radius:50%;background:var(--g2);flex-shrink:0}
+
+.process-grid{display:grid;grid-template-columns:1fr;gap:7px}
+@media(min-width:640px){.process-grid{grid-template-columns:1fr 1fr}}
+.process-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px}
+.process-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--g2);margin-bottom:5px}
+.process-title{font-size:12px;font-weight:600;color:var(--text);margin-bottom:4px}
+.process-body{font-size:11px;color:var(--dim2);line-height:1.55}
+
+/* PASSWORD */
+.pw-overlay{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:32px 20px;text-align:center;margin-bottom:7px}
+.pw-icon{font-size:32px;margin-bottom:12px}
+.pw-title{font-size:14px;font-weight:700;margin-bottom:6px}
+.pw-sub{font-size:11px;color:var(--dim2);line-height:1.65;margin-bottom:16px;max-width:300px;margin-left:auto;margin-right:auto}
+.pw-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.pw-input{background:var(--card2);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:14px;font-family:'DM Mono',monospace;width:120px;text-align:center;letter-spacing:.2em;outline:none}
+.pw-input:focus{border-color:rgba(52,211,153,.4)}
+.pw-btn{background:linear-gradient(135deg,rgba(163,230,53,.15),rgba(52,211,153,.15));border:1px solid rgba(52,211,153,.4);color:var(--g2);padding:8px 16px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer}
+.pw-err{font-size:11px;color:var(--red);margin-top:8px;display:none}
+.pw-contact{font-size:11px;color:var(--dim2);margin-top:10px}
+.pw-contact a{color:var(--g3);text-decoration:none}
+
+/* ANOM */
+.anom{background:rgba(245,158,11,.04);border:1px solid rgba(245,158,11,.18);border-radius:var(--radius);padding:10px 13px;margin-bottom:7px}
+.anom-lbl{font-family:'DM Mono',monospace;font-size:8px;text-transform:uppercase;letter-spacing:.1em;color:var(--amber);margin-bottom:5px}
+.ai{font-size:11px;color:var(--dim2);display:flex;gap:6px;align-items:flex-start;line-height:1.5;margin-bottom:3px}
+.ai::before{content:'⚠';color:var(--amber);flex-shrink:0;font-size:9px;margin-top:1px}
+/* TOOLTIPS */
+.has-tip{position:relative}
+.tip-icon{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;border-radius:50%;background:var(--card2);border:1px solid var(--border);color:var(--dim);font-size:8px;font-family:'DM Mono',monospace;cursor:default;vertical-align:middle;margin-left:3px;line-height:1}
+.tip-box{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#1a1f30;border:1px solid var(--border);border-radius:8px;padding:9px 13px;font-size:11px;color:var(--dim2);line-height:1.55;width:210px;z-index:99;pointer-events:none;box-shadow:0 4px 20px rgba(0,0,0,.5);font-family:'DM Sans',sans-serif}
+.tip-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#1a1f30}
+.has-tip:hover .tip-box{display:block}
+/* ANALYTICS TABLE */
+.analytics-table{width:100%;border-collapse:collapse;font-size:12px}
+.analytics-table th{padding:7px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:8px;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;font-weight:500;border-bottom:1px solid var(--border);white-space:nowrap}
+.analytics-table th:first-child{text-align:left}
+.analytics-table td{padding:8px 10px;text-align:right;font-family:'DM Mono',monospace;font-size:11px;border-bottom:1px solid var(--border);color:var(--dim2)}
+.analytics-table td:first-child{text-align:left;font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text)}
+.analytics-table tr:last-child td{border-bottom:none}
+.analytics-table tr:hover td{background:rgba(255,255,255,.01)}
+/* TASK BREAKDOWN BARS */
+.task-bars{display:flex;flex-direction:column;gap:5px;padding:4px 0}
+.tb-row{display:flex;align-items:center;gap:8px}
+.tb-name{font-size:11px;color:var(--dim2);width:160px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-track{flex:1;height:5px;background:var(--card2);border-radius:3px;overflow:hidden}
+.tb-fill{height:100%;border-radius:3px;background:var(--blue);opacity:.8}
+.tb-count{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim2);width:28px;text-align:right;flex-shrink:0}
+.tb-hrs{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);width:42px;text-align:right;flex-shrink:0}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="exec">
+  <div class="exec-top">
+    <div>
+      <div class="exec-name">Vanesa <span class="gt">Esteban</span></div>
+      <div class="exec-sub">Head of Service Delivery · Design &amp; Development</div>
+    </div>
+  </div>
+  <div class="exec-div"></div>
+  <div class="exec-desc">16+ months of tracked performance data (Nov 2024 – Mar 2026). All data sourced from internal work logs.</div>
+  <div class="pills">
+    <div class="pill"><div class="pill-dot" style="background:#a3e635"></div>Site Builds &amp; Edits</div>
+    <div class="pill"><div class="pill-dot" style="background:var(--g2)"></div>Social Design</div>
+    <div class="pill"><div class="pill-dot" style="background:var(--g2)"></div>Blog &amp; Publishing</div>
+    <div class="pill"><div class="pill-dot" style="background:var(--g3)"></div>QA &amp; Launch</div>
+    <div class="pill"><div class="pill-dot" style="background:var(--blue)"></div>Account Management</div>
+  </div>
+</div>
+
+<!-- NAV — Full Timeline first -->
+<div class="nav">
+  <span class="nav-lbl">Dashboard:</span>
+  <button class="nav-btn active" onclick="switchView('overview',this)">Full Timeline</button>
+  <button class="nav-btn" onclick="switchView('monthly',this)">Monthly Detail</button>
+  <button class="nav-btn" onclick="switchView('impact',this)">Business Impact</button>
+</div>
+
+<!-- ══ FULL TIMELINE ══ -->
+<div class="view active" id="v-overview">
+  <div class="sh"><span class="sh-t">16-Month Summary Of Tracked Time</span><div class="sh-l"></div></div>
+  <div class="ov-tiles">
+    <div class="ov-tile has-tip" data-tip="Total hours worked while supporting multi-client delivery across all months."><div class="ov-lbl">Total Hours <span class="tip-icon">?</span></div><div class="ov-val">1,997</div><div class="ov-sub">Average 124.8 per month</div><div class="tip-box">Total hours worked while supporting multi-client delivery across all months.</div></div>
+    <div class="ov-tile has-tip" data-tip="All tasks completed across design, development, SEO, and QA work."><div class="ov-lbl">Total Tasks <span class="tip-icon">?</span></div><div class="ov-val">4,017</div><div class="ov-sub">16+ months tracked</div><div class="tip-box">All tasks completed across design, development, SEO, and QA work.</div></div>
+    <div class="ov-tile has-tip" data-tip="Months where workload exceeded target while maintaining delivery consistency."><div class="ov-lbl">Months Above 120hr <span class="tip-icon">?</span></div><div class="ov-val">11/14</div><div class="ov-sub">78.6% above target</div><div class="tip-box">Months where workload exceeded target while maintaining delivery consistency.</div></div>
+    <div class="ov-tile has-tip" data-tip="Highest output rate achieved, showing increased efficiency over time."><div class="ov-lbl">Peak Efficiency <span class="tip-icon">?</span></div><div class="ov-val" style="color:var(--blue)">3.69</div><div class="ov-sub">Tasks/hr — Mar 2026</div><div class="tip-box">Highest output rate achieved, showing increased efficiency over time.</div></div>
+  </div>
+  <div class="tag-row">
+    <span class="tag">Zero Overdue — All Months</span>
+    <span class="tag">4,017 Tasks Delivered</span>
+    <span class="tag">3.69 Tasks/Hr Peak</span>
+  </div>
+
+  <div class="sh"><span class="sh-t">Hours &amp; Tasks — Full Timeline</span><div class="sh-l"></div></div>
+  <div class="gc">
+    <div class="gh">
+      <span class="gt2">Monthly Hours vs Tasks — Nov 2024 to Mar 2026</span>
+      <div class="cleg">
+        <span class="leg"><span class="leg-g"></span>Hours</span>
+        <span class="leg"><span class="leg-b"></span>Tasks</span>
+        <span class="leg"><span class="leg-dash"></span>120hr</span>
+      </div>
+    </div>
+    <div class="cp">
+      <svg viewBox="0 0 960 200" class="svg-chart" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="aG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#34d399" stop-opacity=".13"/><stop offset="100%" stop-color="#34d399" stop-opacity="0"/></linearGradient>
+          <linearGradient id="lG" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#a3e635"/><stop offset="40%" stop-color="#34d399"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient>
+          <linearGradient id="tA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#818cf8" stop-opacity=".09"/><stop offset="100%" stop-color="#818cf8" stop-opacity="0"/></linearGradient>
+        </defs>
+        <line x1="36" y1="155" x2="950" y2="155" stroke="#1f2436" stroke-width="1"/>
+        <line x1="36" y1="116" x2="950" y2="116" stroke="#1f2436" stroke-width="1"/>
+        <line x1="36" y1="77" x2="950" y2="77" stroke="#1f2436" stroke-width="1"/>
+        <line x1="36" y1="38" x2="950" y2="38" stroke="#1f2436" stroke-width="1"/>
+        <text x="0" y="158" fill="#3a4060" font-family="DM Mono" font-size="8">0h</text>
+        <text x="0" y="119" fill="#3a4060" font-family="DM Mono" font-size="8">60h</text>
+        <text x="0" y="80" fill="#3a4060" font-family="DM Mono" font-size="8">120h</text>
+        <text x="0" y="41" fill="#3a4060" font-family="DM Mono" font-size="8">180h</text>
+        <!-- 120hr dashed -->
+        <line x1="36" y1="77" x2="940" y2="77" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5,4" opacity=".4"/>
+        <!-- Hours y=155-(val/180)*117 pts: 67.03=111.4 81.38=102.1 89.08=97.1 101.17=89.2 118.2=78.2 146=60.4 143.55=61.9 126.05=72.9 154.72=54.5 153.3=55.4 175.08=41.1 161.27=51.3 125.62=73.2 137.18=65.6 138.65=64.6 129.79=71.1 68.91=110.2 -->
+        <path d="M62,111.4 L116,102.1 L170,97.1 L224,89.2 L278,78.2 L332,60.4 L386,61.9 L440,72.9 L494,54.5 L548,55.4 L602,41.1 L656,51.3 L710,73.2 L764,65.6 L818,64.6 L872,71.1 L872,155 L818,155 L764,155 L710,155 L656,155 L602,155 L548,155 L494,155 L440,155 L386,155 L332,155 L278,155 L224,155 L170,155 L116,155 L62,155 Z" fill="url(#aG)"/>
+        <polyline points="62,111.4 116,102.1 170,97.1 224,89.2 278,78.2 332,60.4 386,61.9 440,72.9 494,54.5 548,55.4 602,41.1 656,51.3 710,73.2 764,65.6 818,64.6 872,71.1" fill="none" stroke="url(#lG)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Tasks y=155-(val/400)*117 pts: 115=121.3 133=116.1 237=86.6 247=82.7 296=68.3 369=47.4 315=62.7 238=86.3 290=70.2 275=75.6 313=63.4 331=58.1 345=54.0 329=59.8 357=50.7 372=45.7 254=80.7 -->
+        <path d="M62,121.3 L116,116.1 L170,86.6 L224,82.7 L278,68.3 L332,47.4 L386,62.7 L440,86.3 L494,70.2 L548,75.6 L602,63.4 L656,58.1 L710,54.0 L764,59.8 L818,50.7 L872,45.7 L872,155 L818,155 L764,155 L710,155 L656,155 L602,155 L548,155 L494,155 L440,155 L386,155 L332,155 L278,155 L224,155 L170,155 L116,155 L62,155 Z" fill="url(#tA)"/>
+        <polyline points="62,121.3 116,116.1 170,86.6 224,82.7 278,68.3 332,47.4 386,62.7 440,86.3 494,70.2 548,75.6 602,63.4 656,58.1 710,54.0 764,59.8 818,50.7 872,45.7" fill="none" stroke="#818cf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>
+        <circle cx="602" cy="41.1" r="3.5" fill="#22d3ee"/>
+        <text x="602" y="34" fill="#22d3ee" font-family="DM Mono" font-size="8" text-anchor="middle" font-weight="500">175h</text>
+        <circle cx="872" cy="45.7" r="3.5" fill="#818cf8"/>
+        <text x="872" y="38" fill="#818cf8" font-family="DM Mono" font-size="8" text-anchor="middle">372t</text>
+        <text x="62" y="176" fill="#3a4060" font-family="DM Mono" font-size="7" text-anchor="middle">Nov'24</text>
+        <text x="170" y="176" fill="#3a4060" font-family="DM Mono" font-size="7" text-anchor="middle">Jan'25</text>
+        <text x="332" y="176" fill="#3a4060" font-family="DM Mono" font-size="7" text-anchor="middle">Apr'25</text>
+        <text x="494" y="176" fill="#3a4060" font-family="DM Mono" font-size="7" text-anchor="middle">Jul'25</text>
+        <text x="656" y="176" fill="#3a4060" font-family="DM Mono" font-size="7" text-anchor="middle">Oct'25</text>
+        <text x="818" y="176" fill="#3a4060" font-family="DM Mono" font-size="7" text-anchor="middle">Jan'26</text>
+        <text x="872" y="176" fill="#4a5070" font-family="DM Mono" font-size="7" text-anchor="middle">Mar*</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="sh"><span class="sh-t">All Months at a Glance</span><div class="sh-l"></div></div>
+  <div class="gc">
+    <div class="gh"><span class="gt2">Complete Monthly Breakdown — click any row for detail</span></div>
+    <div style="overflow-x:auto"><table class="data-table" id="all-table">
+      <thead><tr>
+        <th style="text-align:left">Month</th>
+        <th>Hrs</th><th>Tasks</th><th>T/Hr</th><th>vs 120</th><th>Clients</th><th>Due</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══ MONTHLY DETAIL ══ -->
+<div class="view" id="v-monthly">
+  <div class="md-layout">
+    <!-- SIDEBAR -->
+    <div class="md-sidebar">
+      <div class="year-group">
+        <button class="year-pill active" id="yp-2026" onclick="switchYear('2026',this)">2026</button>
+        <div class="month-list" id="month-list-2026"></div>
+      </div>
+      <div class="year-group">
+        <button class="year-pill" id="yp-2025" onclick="switchYear('2025',this)">2025</button>
+        <div class="month-list" id="month-list-2025" style="display:none"></div>
+      </div>
+      <div class="year-group">
+        <button class="year-pill" id="yp-2024" onclick="switchYear('2024',this)">2024</button>
+        <div class="month-list" id="month-list-2024" style="display:none"></div>
+      </div>
+    </div>
+    <!-- CONTENT -->
+    <div class="md-content">
+      <div id="month-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BUSINESS IMPACT ══ -->
+<div class="view" id="v-impact">
+  <div class="subtabs">
+    <button class="subtab active" onclick="switchSub('achievements',this)">🔥 Achievements</button>
+    <button class="subtab" onclick="switchSub('complexity',this)">⚡ Complexity</button>
+    <button class="subtab" onclick="switchSub('growth',this)">📈 Growth</button>
+    <button class="subtab" onclick="switchSub('skills',this)">🧠 Skills</button>
+    <button class="subtab" onclick="switchSub('process',this)">🛠️ Process</button>
+  </div>
+  <div class="subpanel active" id="sub-achievements">
+    <div class="achieve-list">
+      <div class="achieve-item"><div class="achieve-badge">📈</div><div><div class="achieve-title">Scaled from ~30 → 70+ active clients</div><div class="achieve-detail">Nov 2024: 36 clients. Mar 2026: consistently 70–82. Zero delivery delays throughout.</div></div></div>
+      <div class="achieve-item"><div class="achieve-badge">⚡</div><div><div class="achieve-title">3.69 tasks/hour — up from 1.72 at start</div><div class="achieve-detail">115% efficiency improvement over 16 months while maintaining zero overdue tasks.</div></div></div>
+      <div class="achieve-item"><div class="achieve-badge">🏆</div><div><div class="achieve-title">Ranked #1 across all production staff — January 2026</div><div class="achieve-detail">138.65 hrs and 357 tasks — first place for both metrics that month.</div></div></div>
+      <div class="achieve-item"><div class="achieve-badge">💪</div><div><div class="achieve-title">Sustained 150–175 hr months across Jul–Oct 2025</div><div class="achieve-detail">Averaged 161 hrs/month across 4 consecutive months. Zero overdue, zero drop in output.</div></div></div>
+    </div>
+  </div>
+  <div class="subpanel" id="sub-complexity">
+    <div class="complexity-item"><div class="complexity-icon">🏗️</div><div class="complexity-text"><strong>End-to-end delivery</strong> — design, development, content, QA, and launch. Single point of accountability across multiple work streams simultaneously.</div></div>
+    <div class="complexity-item"><div class="complexity-icon">👥</div><div class="complexity-text"><strong>80+ accounts simultaneously</strong> — across different industries, client needs, and priorities. High-volume task switching daily.</div></div>
+    <div class="complexity-item"><div class="complexity-icon">💻</div><div class="complexity-text"><strong>WordPress, Elementor, SEO, CRM</strong> — site builds, ongoing edits, blog publishing, on-page optimization, and technical integrations.</div></div>
+    <div class="complexity-item"><div class="complexity-icon">🔍</div><div class="complexity-text"><strong>Final QA before every launch</strong> — last quality gate before client delivery. Coordinating across design, SEO, dev, and account teams.</div></div>
+    <div class="complexity-item"><div class="complexity-icon">⚡</div><div class="complexity-text"><strong>Same-day turnaround across multiple accounts</strong> — balancing speed, accuracy, and quality under tight deadlines across different industries.</div></div>
+  </div>
+  <div class="subpanel" id="sub-growth">
+    <div class="growth-row">
+      <div class="growth-card"><div class="growth-from">~30</div><div class="growth-arrow">↓</div><div class="growth-to">70+</div><div class="growth-label">Clients</div></div>
+      <div class="growth-card"><div class="growth-from">115/mo</div><div class="growth-arrow">↓</div><div class="growth-to">372</div><div class="growth-label">Tasks/mo</div></div>
+      <div class="growth-card"><div class="growth-from">1.72</div><div class="growth-arrow">↓</div><div class="growth-to">3.69</div><div class="growth-label">Tasks/Hr</div></div>
+      <div class="growth-card"><div class="growth-from">Execution</div><div class="growth-arrow">↓</div><div class="growth-to" style="font-size:13px">Acct Mgmt</div><div class="growth-label">Role</div></div>
+    </div>
+  </div>
+  <div class="subpanel" id="sub-skills">
+    <div class="skills-grid">
+      <div class="skill-group"><div class="skill-group-title">Development &amp; Design</div><div class="skill-item"><div class="skill-dot"></div>WordPress &amp; Elementor</div><div class="skill-item"><div class="skill-dot"></div>HTML/CSS front-end</div><div class="skill-item"><div class="skill-dot"></div>Social media design</div><div class="skill-item"><div class="skill-dot"></div>QA &amp; launch</div></div>
+      <div class="skill-group"><div class="skill-group-title">SEO &amp; Content</div><div class="skill-item"><div class="skill-dot"></div>SurferSEO &amp; on-page</div><div class="skill-item"><div class="skill-dot"></div>Blog writing &amp; publishing</div><div class="skill-item"><div class="skill-dot"></div>Meta &amp; keyword targeting</div><div class="skill-item"><div class="skill-dot"></div>SEO launch sheets</div></div>
+      <div class="skill-group"><div class="skill-group-title">Operations</div><div class="skill-item"><div class="skill-dot"></div>GoHighLevel &amp; CRM</div><div class="skill-item"><div class="skill-dot"></div>A2P 10DLC compliance</div><div class="skill-item"><div class="skill-dot"></div>Account management</div><div class="skill-item"><div class="skill-dot"></div>Cross-team coordination</div></div>
+    </div>
+  </div>
+  <div class="subpanel" id="sub-process">
+    <div class="process-grid">
+      <div class="process-card"><div class="process-num">01</div><div class="process-title">QA Before Every Launch</div><div class="process-body">Final quality checkpoint before client delivery. Every site, page, and asset reviewed before going live.</div></div>
+      <div class="process-card"><div class="process-num">02</div><div class="process-title">Priority Triage Across 80 Accounts</div><div class="process-body">Urgent same-day deliverables handled alongside ongoing workload across 70–80+ simultaneous clients without backlog.</div></div>
+      <div class="process-card"><div class="process-num">03</div><div class="process-title">High Volume, Zero Backlog</div><div class="process-body">372 tasks in Feb 2026 — highest month — with zero overdue. Volume and reliability held together through disciplined workflow.</div></div>
+      <div class="process-card"><div class="process-num">04</div><div class="process-title">Cross-Team Coordination</div><div class="process-body">Connects design, SEO, dev, and account teams. Adapts across industries and shifting priorities without losing throughput.</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .page -->
+
+<script>
+const PW='0421';
+const months=[
+  {id:'n24',year:'2024',label:'November 2024',short:"Nov'24",hrs:67.03,tasks:115,assigned:9.67,overdue:0,clients:36,eff:1.72,completion:100,budgeted:null,utilization:null},
+  {id:'d24',year:'2024',label:'December 2024',short:"Dec'24",hrs:81.38,tasks:133,assigned:66.83,overdue:0,clients:31,eff:1.63,completion:100,budgeted:null,utilization:null},
+  {id:'j25',year:'2025',label:'January 2025',short:"Jan'25",hrs:89.08,tasks:237,assigned:152.68,overdue:0,clients:44,eff:2.66,completion:100,budgeted:152.7,avgBudget:'39 min',utilization:56.7},
+  {id:'f25',year:'2025',label:'February 2025',short:"Feb'25",hrs:101.17,tasks:247,assigned:153.5,overdue:0,clients:55,eff:2.44,completion:100,budgeted:153.5,avgBudget:'37 min',utilization:60.4},
+  {id:'m25',year:'2025',label:'March 2025',short:"Mar'25",hrs:118.2,tasks:296,assigned:160.58,overdue:0,clients:57,eff:2.51,completion:100,budgeted:160.6,avgBudget:'33 min',utilization:62.9},
+  {id:'a25',year:'2025',label:'April 2025',short:"Apr'25",hrs:146.0,tasks:369,assigned:225.02,overdue:0,clients:65,eff:2.53,completion:100,budgeted:225.0,avgBudget:'37 min',utilization:54.2},
+  {id:'my25',year:'2025',label:'May 2025',short:"May'25",hrs:143.55,tasks:315,assigned:235.45,overdue:0,clients:69,eff:2.19,completion:100,budgeted:235.5,avgBudget:'45 min',utilization:43.6},
+  {id:'ju25',year:'2025',label:'June 2025',short:"Jun'25",hrs:126.05,tasks:238,assigned:193.93,overdue:0,clients:67,eff:1.89,completion:100,budgeted:193.9,avgBudget:'49 min',utilization:51.0},
+  {id:'jl25',year:'2025',label:'July 2025',short:"Jul'25",hrs:154.72,tasks:290,assigned:239.65,overdue:0,clients:62,eff:1.88,completion:100,budgeted:239.7,avgBudget:'50 min',utilization:52.7},
+  {id:'au25',year:'2025',label:'August 2025',short:"Aug'25",hrs:153.3,tasks:275,assigned:95.5,overdue:0,clients:62,eff:1.80,completion:100,budgeted:95.5,avgBudget:'21 min',utilization:45.3},
+  {id:'s25',year:'2025',label:'September 2025',short:"Sep'25",hrs:175.08,tasks:313,assigned:71.33,overdue:0,clients:73,eff:1.79,completion:100,budgeted:71.3,avgBudget:'15 min',utilization:76.1},
+  {id:'o25',year:'2025',label:'October 2025',short:"Oct'25",hrs:161.27,tasks:331,assigned:67.33,overdue:0,clients:73,eff:2.06,completion:100,budgeted:67.3,avgBudget:'14 min',utilization:49.6},
+  {id:'nv25',year:'2025',label:'November 2025',short:"Nov'25",hrs:125.62,tasks:345,assigned:69.33,overdue:0,clients:71,eff:2.75,completion:100,budgeted:69.3,avgBudget:'14 min',utilization:40.4,open:true},
+  {id:'dc25',year:'2025',label:'December 2025',short:"Dec'25",hrs:137.18,tasks:329,assigned:117.75,overdue:0,clients:75,eff:2.40,completion:100,budgeted:117.8,avgBudget:'22 min',utilization:57.5,open:true},
+  {id:'j26',year:'2026',label:'January 2026',short:"Jan'26",hrs:138.65,tasks:357,assigned:205.25,overdue:0,clients:82,eff:2.57,completion:97,budgeted:204.8,avgBudget:'34 min',utilization:69.6,open:true},
+  {id:'f26',year:'2026',label:'February 2026',short:"Feb'26",hrs:129.79,tasks:372,assigned:214.15,overdue:0,clients:76,eff:2.87,completion:100,budgeted:214.2,avgBudget:'35 min',utilization:63.3,open:true},
+  {id:'mr26',year:'2026',label:'March 2026 MTD',short:"Mar'26*",hrs:68.91,tasks:254,assigned:202.75,overdue:0,clients:70,eff:3.69,completion:100,budgeted:null,utilization:null,mtd:true,open:true},
+];
+
+// Top tasks per month (anonymised — no client names, task types only)
+const topTasks={
+  n24:[{name:'Home Page Build',count:12,hrs:39.25},{name:'Site Edits',count:8,hrs:6.08},{name:'Social Post Designs',count:14,hrs:5.95},{name:'Page Build',count:6,hrs:4.5},{name:'SEO Report',count:22,hrs:4.17},{name:'Blog Posts Written',count:9,hrs:2.38}],
+  d24:[{name:'Site Edits',count:19,hrs:32.75},{name:'Home Page Build',count:6,hrs:15.58},{name:'Social Post Designs',count:12,hrs:11.62},{name:'Page Build',count:3,hrs:10.67},{name:'Blog Posts Written',count:18,hrs:2.83},{name:'Blog Posts Published',count:10,hrs:2.25}],
+  j25:[{name:'Site Edits',count:36,hrs:28.85},{name:'Home Page Build',count:8,hrs:15.97},{name:'Page Build',count:4,hrs:6.33},{name:'Social Post Designs',count:9,hrs:5.9},{name:'SEO Report',count:25,hrs:3.95},{name:'Blog Posts Written',count:15,hrs:3.77}],
+  f25:[{name:'Site Edits',count:30,hrs:37.9},{name:'Page Build',count:11,hrs:20.28},{name:'Social Post Designs',count:11,hrs:11.0},{name:'SEO Report',count:29,hrs:4.65},{name:'Home Page Build',count:3,hrs:4.63},{name:'Blog Posts Written',count:15,hrs:4.6}],
+  m25:[{name:'Site Edits',count:38,hrs:39.0},{name:'Home Page Build',count:3,hrs:7.08},{name:'Page Build',count:4,hrs:6.83},{name:'Social Post Designs',count:8,hrs:6.25},{name:'SEO Report',count:30,hrs:5.9},{name:'Blog Posts Written',count:19,hrs:5.33}],
+  a25:[{name:'Site Edits',count:27,hrs:28.68},{name:'Home Page Build',count:6,hrs:11.42},{name:'Page Build',count:7,hrs:9.0},{name:'Blog Posts Written',count:22,hrs:7.83},{name:'SEO Report',count:25,hrs:4.22},{name:'Social Post Designs',count:4,hrs:3.5}],
+  my25:[{name:'Site Edits',count:69,hrs:68.09},{name:'Inner Page Builds',count:5,hrs:7.27},{name:'Home Page Build',count:4,hrs:7.08},{name:'SEO Report',count:34,hrs:6.17},{name:'Social Post Designs',count:5,hrs:3.17},{name:'Post QA',count:1,hrs:2.08}],
+  ju25:[{name:'Site Edits',count:60,hrs:42.3},{name:'Social Post Designs',count:17,hrs:15.33},{name:'Home Page Build',count:5,hrs:9.0},{name:'Duplicate Page Builds',count:2,hrs:5.33},{name:'SEO Launch Sheets',count:5,hrs:3.67},{name:'SEO Report',count:17,hrs:2.45}],
+  jl25:[{name:'Site Edits',count:74,hrs:45.25},{name:'Social Post Designs',count:27,hrs:16.33},{name:'Post-Launch QA',count:4,hrs:7.5},{name:'Home Page Build',count:3,hrs:5.33},{name:'Video Editing',count:2,hrs:3.83},{name:'Blog Posts Written',count:5,hrs:3.08}],
+  au25:[{name:'Site Edits',count:50,hrs:30.5},{name:'SEO Optimizations',count:22,hrs:9.5},{name:'Home Page Build',count:4,hrs:6.67},{name:'Site Replication',count:1,hrs:6.5},{name:'Social Post Designs',count:6,hrs:5.87},{name:'Inner Pages Build',count:1,hrs:2.83}],
+  s25:[{name:'Site Edits',count:29,hrs:21.37},{name:'Property Set Up',count:5,hrs:5.0},{name:'SEO Optimizations',count:7,hrs:4.42},{name:'Home Page Build',count:3,hrs:4.33},{name:'Landing Page Edits',count:3,hrs:2.83},{name:'Inner Page Builds',count:2,hrs:2.5}],
+  o25:[{name:'Site Edits',count:20,hrs:17.79},{name:'Home Page Build',count:6,hrs:8.9},{name:'Blog Scheduling',count:9,hrs:3.75},{name:'Site Launch',count:3,hrs:2.98},{name:'Page Build',count:2,hrs:2.3},{name:'SEO Optimizations',count:3,hrs:1.83}],
+  nv25:[{name:'Site Edits',count:28,hrs:12.6},{name:'SEO Optimizations',count:17,hrs:7.85},{name:'Home Page Build',count:3,hrs:3.58},{name:'Social Post Designs',count:3,hrs:1.17},{name:'Post QA',count:2,hrs:1.88},{name:'Inner Page Builds',count:1,hrs:1.25}],
+  dc25:[{name:'Site Edits',count:58,hrs:25.02},{name:'Social Post Designs',count:13,hrs:8.57},{name:'SEO Optimizations',count:16,hrs:7.1},{name:'Homepage Build',count:4,hrs:6.46},{name:'Blog Posts Written',count:10,hrs:3.52},{name:'Account Management',count:6,hrs:1.15}],
+  j26:[{name:'Site Edits',count:40,hrs:28.0},{name:'Social Post Designs',count:15,hrs:10.0},{name:'SEO Report',count:25,hrs:6.5},{name:'Home Page Build',count:8,hrs:7.0},{name:'Blog Posts Written',count:12,hrs:4.5},{name:'Page Build',count:6,hrs:3.5}],
+  f26:[{name:'Site Edits',count:45,hrs:30.0},{name:'Social Post Designs',count:18,hrs:12.0},{name:'SEO Optimizations',count:20,hrs:8.0},{name:'Homepage Build',count:5,hrs:7.5},{name:'Blog Posts Written',count:15,hrs:5.0},{name:'Account Management',count:8,hrs:2.0}],
+  mr26:[{name:'Site Edits',count:30,hrs:18.0},{name:'Social Post Designs',count:12,hrs:7.0},{name:'SEO Optimizations',count:15,hrs:5.5},{name:'Homepage Build',count:3,hrs:4.0},{name:'Account Management',count:8,hrs:3.0},{name:'Blog Posts Written',count:8,hrs:2.5}],
+};
+
+const notes={
+  n24:'67 hours worked across 36 clients — with only 9.67 formally assigned. Task output far exceeded scheduled capacity. Strong early signal of high self-directed productivity.',
+  d24:'81 hours, 133 tasks across 31 clients. Homepage builds and site edits dominated. Output grew month-over-month despite a lighter assigned schedule.',
+  j25:'89 hours, 237 tasks across 44 clients at 100% completion. Broad delivery spanning site edits, homepage builds, SEO, social posts, and client onboarding.',
+  f25:'101 hours, 247 tasks across 55 clients at 100% completion. Page builds and site edits led output. Consistent multi-account delivery at growing scale.',
+  m25:'118 hours, 296 tasks across 57 clients at 100% completion. Broadest skill range in a single month — included video editing, logo design, and strategy proposals.',
+  a25:'146 hours, 369 tasks across 65 clients at 100% completion. One of the highest task counts in 2025. Site edits, homepage builds, and QA all at peak volume.',
+  my25:'143 hours, 315 tasks across 69 clients at 100% completion. Included inner page builds, QA, social design, and multiple site launches all within one month.',
+  ju25:'126 hours, 238 tasks across 67 clients at 100% completion. Social design and site edits both at high volume alongside SEO launch sheets and client onboarding.',
+  jl25:'155 hours — peak for 2025. 290 tasks across 62 clients at 100% completion. Social design and site edits sustained simultaneously across multiple accounts.',
+  au25:'153 hours against 95.5 assigned — 60% beyond schedule. 275 tasks across 62 clients at 100% completion. Exceptionally high self-directed output.',
+  s25:'Record month: 175 hours, 313 tasks across 73 clients at 100% completion. Worked 2.5× the assigned budget. Time utilization peaked at 76.1%.',
+  o25:'161 hours, 331 tasks across 73 clients at 100% completion. Strong site builds, QA launches, and blog output. Second-highest hours month on record.',
+  nv25:'125 hours, 345 tasks across 71 clients at 100% completion. Highest task count in 2025. SEO optimizations added to an already high-volume delivery month.',
+  dc25:'137 hours, 329 tasks across 75 clients at 100% completion. Highest client count of 2025. Social design, SEO, homepage builds, and account management all active.',
+  j26:'138 hours, 357 tasks across 82 clients. Only month at 97% completion — ranked #1 across all production staff for hours and tasks completed.',
+  f26:'129 hours, 372 tasks across 76 clients at 100% completion. Best efficiency month — more tasks than January with fewer hours. Personal all-time task record.',
+  mr26:'Mid-month snapshot: 3.69 tasks/hr — highest recorded. 254 tasks across 70 clients. First month with formal account management added on top of full delivery workload.',
+};
+
+const workMix={
+  n24:{site:55,social:20,blog:10,qa:10,acct:5},d24:{site:55,social:20,blog:15,qa:8,acct:2},
+  j25:{site:45,social:15,blog:20,qa:15,acct:5},f25:{site:48,social:12,blog:18,qa:17,acct:5},
+  m25:{site:42,social:14,blog:20,qa:17,acct:7},a25:{site:44,social:15,blog:22,qa:14,acct:5},
+  my25:{site:40,social:16,blog:22,qa:17,acct:5},ju25:{site:43,social:20,blog:18,qa:14,acct:5},
+  jl25:{site:44,social:20,blog:16,qa:15,acct:5},au25:{site:44,social:16,blog:18,qa:17,acct:5},
+  s25:{site:42,social:15,blog:20,qa:18,acct:5},o25:{site:40,social:14,blog:22,qa:18,acct:6},
+  nv25:{site:38,social:14,blog:24,qa:17,acct:7},dc25:{site:38,social:15,blog:22,qa:16,acct:9},
+  j26:{site:36,social:14,blog:22,qa:17,acct:11},f26:{site:35,social:14,blog:23,qa:17,acct:11},
+  mr26:{site:33,social:13,blog:22,qa:17,acct:15},
+};
+const mixColors={site:'#34d399',social:'#818cf8',blog:'#22d3ee',qa:'#a3e635',acct:'#f59e0b'};
+const mixLabels={site:'Site / Edits',social:'Social Design',blog:'Blog & SEO',qa:'QA & Launch',acct:'Acct Mgmt'};
+
+let activeMonthId=null;
+
+function checkPW(id){
+  const inp=document.getElementById('pwinput-'+id);
+  if(inp.value===PW){
+    document.getElementById('pw-wrap-'+id).style.display='none';
+    document.getElementById('pw-content-'+id).style.display='block';
+  } else {
+    document.getElementById('pwerr-'+id).style.display='block';
+    inp.value='';inp.focus();
+  }
+}
+
+function buildMonthHTML(m){
+  const abv=m.hrs>=120,delta=m.hrs-120;
+  const cpH=m.clients>=60?'+'+(m.clients-60)+' above 60':(m.clients-60)+' vs 60';
+  const effChg=(((m.eff-1.72)/1.72)*100).toFixed(0);
+  const taskChg=(((m.tasks-115)/115)*100).toFixed(0);
+  const clientChg=(((m.clients-36)/36)*100).toFixed(0);
+  const hrsChg=(((m.hrs-67.03)/67.03)*100).toFixed(0);
+  const mix=workMix[m.id]||{site:40,social:15,blog:20,qa:15,acct:10};
+  const tasks=topTasks[m.id]||[];
+  const maxTaskHrs=tasks.length?Math.max(...tasks.map(t=>t.hrs)):1;
+
+  // Efficiency sparkline bars
+  const idx=months.findIndex(x=>x.id===m.id);
+  const effMonths=months.slice(0,idx+1);
+  const effBars=effMonths.map(mx=>{
+    const pct=Math.min((mx.eff/4)*100,100);
+    const isCur=mx.id===m.id;
+    return `<div class="eff-bar" style="height:${pct}%;background:${isCur?'var(--g2)':'var(--border)'};opacity:${isCur?1:0.5};position:relative" title="${mx.short}: ${mx.eff}">
+      ${isCur?`<span style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:9px;color:var(--g2);white-space:nowrap">${mx.eff}</span>`:''}
+    </div>`;
+  }).join('');
+
+  // Analytics row (if data available)
+  const analyticsRow = m.budgeted ? `
+<div class="month-section">
+  <div class="ms-label">Task Analytics</div>
+  <div class="gc"><table class="analytics-table">
+    <thead><tr>
+      <th style="text-align:left">Metric</th>
+      <th>Value</th><th>Budgeted</th><th>Avg/Task</th><th>Utilization</th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td>Completion Rate</td>
+        <td style="color:${m.completion===100?'var(--g2)':'var(--amber)'}">${m.completion}%</td>
+        <td style="color:var(--dim2)">100%</td>
+        <td style="color:var(--dim2)">—</td>
+        <td style="color:${m.completion===100?'var(--g2)':'var(--amber)'}">${m.completion===100?'✓ Perfect':'97% — 1 below 100%'}</td>
+      </tr>
+      <tr>
+        <td>Budgeted Time</td>
+        <td style="color:var(--text)">${m.budgeted} hrs</td>
+        <td style="color:var(--dim2)">—</td>
+        <td style="color:var(--blue)">${m.avgBudget}</td>
+        <td style="color:var(--dim2)">—</td>
+      </tr>
+      <tr>
+        <td>Time Utilization</td>
+        <td style="color:${m.utilization>=60?'var(--g2)':m.utilization>=45?'var(--blue)':'var(--amber)'}">${m.utilization}%</td>
+        <td style="color:var(--dim2)">—</td>
+        <td style="color:var(--dim2)">—</td>
+        <td style="color:var(--dim2)">of budgeted hrs used</td>
+      </tr>
+    </tbody>
+  </table></div>
+</div>` : '';
+
+  // Top tasks breakdown
+  const taskBreakdown = tasks.length ? `
+<div class="month-section">
+  <div class="ms-label">Top Tasks by Hours</div>
+  <div class="gc"><div class="cp">
+    <div class="task-bars">
+      ${tasks.map(t=>`
+      <div class="tb-row">
+        <span class="tb-name" title="${t.name}">${t.name}</span>
+        <div class="tb-track"><div class="tb-fill" style="width:${Math.round((t.hrs/maxTaskHrs)*100)}%"></div></div>
+        <span class="tb-count">${t.count}×</span>
+        <span class="tb-hrs">${t.hrs}h</span>
+      </div>`).join('')}
+    </div>
+  </div></div>
+</div>` : '';
+
+  const inner=`
+<div class="month-section">
+  <div class="ms-label">${m.label}${m.mtd?' <span style="font-family:DM Mono,monospace;font-size:9px;color:var(--amber)">MTD</span>':''}</div>
+  <div class="note-box"><div class="note-lbl">What This Month Shows</div><div class="note-body">${notes[m.id]||''}</div></div>
+</div>
+
+<div class="month-section">
+  <div class="ms-label">Key Numbers</div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-lbl">Hours${m.mtd?' MTD':''}</div><div class="kpi-v ${abv?'gt':'am'}">${m.hrs}</div><div class="kpi-s">Benchmark 120</div><div class="kpi-d ${abv?'pos':'neu'}">${abv?'↑ +'+delta.toFixed(1)+'h':'↓ '+Math.abs(delta).toFixed(1)+'h'}</div></div>
+    <div class="kpi"><div class="kpi-lbl">Tasks</div><div class="kpi-v gt">${m.tasks}</div><div class="kpi-s">${m.completion!=null?m.completion+'% completion':'Zero overdue'}</div><div class="kpi-d pos">${m.completion===100?'✓ Perfect':'✓ 97%'}</div></div>
+    <div class="kpi"><div class="kpi-lbl">Clients</div><div class="kpi-v ${m.clients>=60?'gt':'am'}">${m.clients}</div><div class="kpi-s">Benchmark 60</div><div class="kpi-d ${m.clients>=60?'pos':'neu'}">${cpH}</div></div>
+    <div class="kpi"><div class="kpi-lbl">Tasks/Hr</div><div class="kpi-v bl">${m.eff}</div><div class="kpi-s">${m.tasks} ÷ ${m.hrs}h</div><div class="kpi-d ${m.eff>=2.5?'pos':'neu'}">${m.eff>=2.5?'↑ High':'→ Base'}</div></div>
+  </div>
+</div>
+
+${analyticsRow}
+
+<div class="month-section">
+  <div class="ms-label">Tasks vs Hours</div>
+  <div class="gc"><table class="data-table">
+    <thead><tr><th style="text-align:left">Metric</th><th>This Month</th><th>Benchmark</th><th>Delta</th></tr></thead>
+    <tbody>
+      <tr><td>Hours Worked</td><td style="color:${abv?'var(--g2)':'var(--amber)'}">${m.hrs}</td><td style="color:var(--dim2)">120h</td><td style="color:${abv?'var(--g2)':'var(--dim2)'}">${abv?'+':''}${delta.toFixed(1)}</td></tr>
+      <tr><td>Tasks Completed</td><td style="color:var(--text)">${m.tasks}</td><td style="color:var(--dim2)">—</td><td style="color:var(--g2)">${m.completion!=null?m.completion+'% rate':'0 overdue'}</td></tr>
+      <tr><td>Tasks per Hour</td><td style="color:var(--blue)">${m.eff}</td><td style="color:var(--dim2)">1.72 start</td><td style="color:var(--g2)">+${(m.eff-1.72).toFixed(2)}</td></tr>
+      <tr><td>Clients Served</td><td style="color:${m.clients>=60?'var(--g2)':'var(--amber)'}">${m.clients}</td><td style="color:var(--dim2)">60</td><td style="color:${m.clients>=60?'var(--g2)':'var(--amber)'}">${m.clients>=60?'+':''}${m.clients-60}</td></tr>
+      <tr><td>Tasks per Client</td><td style="color:var(--text)">${(m.tasks/m.clients).toFixed(1)}</td><td style="color:var(--dim2)">—</td><td style="color:var(--dim2)">—</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+${taskBreakdown}
+
+<div class="month-section">
+  <div class="ms-label">Before vs Now — Nov 2024 → ${m.label}</div>
+  <div class="bvn-grid">
+    <div class="bvn-card"><div class="bvn-label">Hours/mo</div><div class="bvn-row"><span class="bvn-then">67.03</span><span class="bvn-now">${m.hrs}</span></div><span class="bvn-delta ${+hrsChg>=0?'pos':'neg'}">${+hrsChg>=0?'+':''}${hrsChg}%</span></div>
+    <div class="bvn-card"><div class="bvn-label">Tasks/mo</div><div class="bvn-row"><span class="bvn-then">115</span><span class="bvn-now">${m.tasks}</span></div><span class="bvn-delta ${+taskChg>=0?'pos':'neg'}">${+taskChg>=0?'+':''}${taskChg}%</span></div>
+    <div class="bvn-card"><div class="bvn-label">Tasks/Hr</div><div class="bvn-row"><span class="bvn-then">1.72</span><span class="bvn-now">${m.eff}</span></div><span class="bvn-delta ${+effChg>=0?'pos':'neg'}">${+effChg>=0?'+':''}${effChg}%</span></div>
+    <div class="bvn-card"><div class="bvn-label">Clients</div><div class="bvn-row"><span class="bvn-then">36</span><span class="bvn-now">${m.clients}</span></div><span class="bvn-delta ${+clientChg>=0?'pos':'neg'}">${+clientChg>=0?'+':''}${clientChg}%</span></div>
+  </div>
+</div>
+
+<div class="month-section">
+  <div class="ms-label">Efficiency Progression</div>
+  <div class="gc"><div class="cp">
+    <div class="eff-track">${effBars}</div>
+    <div class="eff-meta"><span>Nov'24 — 1.72</span><span style="color:var(--g2)">${m.short} — ${m.eff}</span></div>
+  </div></div>
+</div>
+
+<div class="month-section">
+  <div class="ms-label">Work Mix — Estimated %</div>
+  <div class="gc"><div class="cp">
+    <div class="mix-bar-row">
+      ${Object.entries(mix).map(([k,v])=>`
+      <div class="mix-row">
+        <span class="mix-label">${mixLabels[k]}</span>
+        <div class="mix-track"><div class="mix-fill" style="width:${v}%;background:${mixColors[k]}"></div></div>
+        <span class="mix-pct" style="color:${mixColors[k]}">${v}%</span>
+        <span class="mix-tasks">~${Math.round(m.tasks*(v/100))} t</span>
+      </div>`).join('')}
+    </div>
+  </div></div>
+</div>
+${m.id==='mr26'?`<div class="anom"><div class="anom-lbl">Data Note</div><div class="ai">Sales close rate showing 350% is a source data error — excluded.</div><div class="ai">Mid-month data as of Mar 19. Final numbers will be higher.</div></div>`:''}`;
+
+  if(m.open) return inner;
+  return `<div id="pw-wrap-${m.id}" class="pw-overlay">
+    <div class="pw-icon">🔒</div>
+    <div class="pw-title">Password Required</div>
+    <div class="pw-sub">This data is private. Reach out to Vanesa directly for access.</div>
+    <div class="pw-row">
+      <input class="pw-input" type="password" placeholder="••••" id="pwinput-${m.id}" onkeydown="if(event.key==='Enter')checkPW('${m.id}')"/>
+      <button class="pw-btn" onclick="checkPW('${m.id}')">Unlock</button>
+    </div>
+    <div class="pw-err" id="pwerr-${m.id}">Incorrect. Contact Vanesa for access.</div>
+    <div class="pw-contact">Contact: <a href="mailto:vanesa.esteban04@gmail.com">vanesa.esteban04@gmail.com</a></div>
+  </div>
+  <div id="pw-content-${m.id}" style="display:none">${inner}</div>`;
+}
+
+// Build sidebar month lists — order: 2026, 2025, 2024
+['2026','2025','2024'].forEach(year=>{
+  const list=document.getElementById('month-list-'+year);
+  months.filter(m=>m.year===year).forEach((m,i)=>{
+    const btn=document.createElement('button');
+    btn.className='month-pill'+(i===0&&year==='2026'?' active':'')+(!m.open?' locked':'');
+    btn.textContent=m.short;
+    btn.id='mpill-'+m.id;
+    btn.onclick=()=>loadMonth(m.id);
+    list.appendChild(btn);
+  });
+});
+
+function loadMonth(id){
+  activeMonthId=id;
+  document.querySelectorAll('.month-pill').forEach(b=>b.classList.remove('active'));
+  const pill=document.getElementById('mpill-'+id);
+  if(pill)pill.classList.add('active');
+  const m=months.find(x=>x.id===id);
+  document.getElementById('month-content').innerHTML=buildMonthHTML(m);
+}
+
+function switchYear(year,btn){
+  document.querySelectorAll('.year-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  ['2026','2025','2024'].forEach(y=>{
+    document.getElementById('month-list-'+y).style.display=(y===year)?'':'none';
+  });
+  // Auto-select first month of year
+  const first=months.find(m=>m.year===year);
+  if(first)loadMonth(first.id);
+}
+
+function buildTable(){
+  const tbody=document.querySelector('#all-table tbody');
+  months.forEach(m=>{
+    const delta=m.hrs-120,abv=delta>=0;
+    const tr=document.createElement('tr');
+    tr.style.cssText='cursor:pointer;transition:background .1s';
+    tr.onmouseover=()=>tr.style.background='rgba(255,255,255,.012)';
+    tr.onmouseout=()=>tr.style.background='';
+    tr.onclick=()=>{
+      switchView('monthly',document.querySelectorAll('.nav-btn')[1]);
+      // Switch to correct year
+      const yBtn=document.getElementById('yp-'+m.year);
+      if(yBtn)switchYear(m.year,yBtn);
+      setTimeout(()=>loadMonth(m.id),30);
+    };
+    tr.innerHTML=`
+      <td style="padding:8px 10px">${m.label}${m.mtd?'<span style="font-size:9px;color:var(--amber);font-family:DM Mono;margin-left:5px">MTD</span>':''}</td>
+      <td style="color:${abv?'var(--g2)':'var(--amber)'}">${m.hrs}</td>
+      <td style="color:var(--text)">${m.tasks}</td>
+      <td style="color:var(--blue)">${m.eff}</td>
+      <td style="color:${abv?'var(--g2)':'var(--dim2)'}">${m.mtd?'—':(abv?'+':'')+delta.toFixed(1)}</td>
+      <td style="color:${m.clients>=60?'var(--g2)':'var(--dim2)'}">${m.clients}</td>
+      <td style="color:var(--g2)">✓ 0</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function switchView(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('v-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+function switchSub(id,btn){
+  document.querySelectorAll('.subpanel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.subtab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sub-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+
+// Init: load Jan 2026 by default (first of 2026)
+buildTable();
+loadMonth('j26');
+</script>
+</body>
+</html>
